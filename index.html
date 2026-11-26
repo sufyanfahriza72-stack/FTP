@@ -33,16 +33,16 @@
 </head>
 <body class="bg-slate-100 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen transition-colors duration-200">
 
-  <!-- ALARM BANNER -->
-  <div id="alarm-banner" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-[100] w-[92%] max-w-xl bg-rose-600 text-white px-5 py-4 rounded-2xl shadow-2xl border-2 border-rose-300 flex items-center justify-between gap-4 animate-bounce">
+  <!-- ALARM BANNER (DIAM / TIDAK MEMANTUL) -->
+  <div id="alarm-banner" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-[100] w-[92%] max-w-xl bg-rose-600 text-white px-5 py-4 rounded-2xl shadow-2xl border-2 border-rose-300 flex items-center justify-between gap-4">
     <div class="flex items-center gap-3">
-      <i class="fa-solid fa-bell text-2xl"></i>
+      <i class="fa-solid fa-bell text-2xl shrink-0"></i>
       <div>
         <div class="text-xs font-extrabold uppercase tracking-wider text-rose-100">Pengingat Otomatis MUSAFA</div>
         <div id="alarm-text" class="text-sm font-bold"></div>
       </div>
     </div>
-    <button type="button" onclick="stopAlarm()" class="px-3.5 py-1.5 bg-white text-rose-700 font-extrabold rounded-xl text-xs hover:bg-rose-50 shrink-0">
+    <button type="button" onclick="stopAlarm()" class="px-4 py-2.5 bg-white text-rose-700 font-extrabold rounded-xl text-xs hover:bg-rose-50 active:scale-95 shrink-0 cursor-pointer">
       MATIKAN
     </button>
   </div>
@@ -64,7 +64,7 @@
           <div class="relative">
             <input id="login-username" type="password" required placeholder="Masukkan kredensial administrator"
                    class="w-full px-4 py-2.5 pr-11 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600">
-            <button type="button" onclick="togglePasswordVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+            <button type="button" onclick="togglePasswordVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer">
               <i id="eye-icon" class="fa-solid fa-eye"></i>
             </button>
           </div>
@@ -72,20 +72,20 @@
 
         <div id="login-error" class="hidden p-3 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-600 dark:text-rose-400 text-xs font-semibold"></div>
 
-        <button id="btn-login-submit" type="submit" class="w-full py-3 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-extrabold text-sm shadow-lg shadow-blue-700/25 flex items-center justify-center gap-2 transition">
+        <button id="btn-login-submit" type="submit" class="w-full py-3 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-extrabold text-sm shadow-lg shadow-blue-700/25 flex items-center justify-center gap-2 transition cursor-pointer">
           <i class="fa-solid fa-right-to-bracket"></i> MASUK APLIKASI
         </button>
       </form>
 
       <div class="pt-2 border-t border-slate-200 dark:border-slate-800 space-y-2.5">
-        <button type="button" onclick="enterGuestMode()" class="w-full py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs flex items-center justify-center gap-2 transition">
+        <button type="button" onclick="enterGuestMode()" class="w-full py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs flex items-center justify-center gap-2 transition cursor-pointer">
           <i class="fa-solid fa-user-check"></i> MASUK SEBAGAI TAMU (LIHAT DATA)
         </button>
         <div class="flex items-center justify-between gap-2 text-xs">
-          <button type="button" onclick="installPWA()" class="flex-1 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 font-semibold">
+          <button type="button" onclick="installPWA()" class="flex-1 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 font-semibold cursor-pointer">
             <i class="fa-solid fa-download mr-1"></i> Install App
           </button>
-          <button type="button" onclick="toggleFullscreen()" class="flex-1 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 font-semibold">
+          <button type="button" onclick="toggleFullscreen()" class="flex-1 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 font-semibold cursor-pointer">
             <i class="fa-solid fa-expand mr-1"></i> Layar Penuh
           </button>
         </div>
@@ -113,16 +113,16 @@
         </div>
 
         <div class="flex items-center gap-2">
-          <button type="button" onclick="syncData(true)" title="Sinkronkan Data" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold flex items-center gap-1.5">
+          <button type="button" onclick="syncData(true)" title="Sinkronkan Data" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold flex items-center gap-1.5 cursor-pointer">
             <i id="sync-icon" class="fa-solid fa-rotate"></i> <span class="hidden sm:inline">Sinkron</span>
           </button>
-          <button type="button" onclick="toggleFullscreen()" title="Layar Penuh" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs">
+          <button type="button" onclick="toggleFullscreen()" title="Layar Penuh" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs cursor-pointer">
             <i class="fa-solid fa-expand"></i>
           </button>
-          <button type="button" onclick="openModal('modal-setting')" title="Pengaturan" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs">
+          <button type="button" onclick="openModal('modal-setting')" title="Pengaturan" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs cursor-pointer">
             <i class="fa-solid fa-gear"></i>
           </button>
-          <button type="button" onclick="logout()" title="Keluar" class="px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold flex items-center gap-1.5">
+          <button type="button" onclick="logout()" title="Keluar" class="px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer">
             <i class="fa-solid fa-right-from-bracket"></i> <span class="hidden sm:inline">Keluar</span>
           </button>
         </div>
@@ -130,28 +130,28 @@
 
       <!-- NAVIGATION TABS -->
       <nav class="max-w-7xl mx-auto mt-2.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
-        <button id="tab-dashboard" type="button" onclick="switchTab('dashboard')" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-blue-700 text-white">
+        <button id="tab-dashboard" type="button" onclick="switchTab('dashboard')" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-blue-700 text-white cursor-pointer">
           <i class="fa-solid fa-house mr-1"></i> Dashboard
         </button>
-        <button id="tab-agenda" type="button" onclick="requestProtectedTab('agenda')" class="admin-only px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+        <button id="tab-agenda" type="button" onclick="requestProtectedTab('agenda')" class="admin-only px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
           <i class="fa-solid fa-calendar-check mr-1"></i> Kelola Agenda
         </button>
-        <button id="tab-pelajaran" type="button" onclick="requestProtectedTab('pelajaran')" class="admin-only px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+        <button id="tab-pelajaran" type="button" onclick="requestProtectedTab('pelajaran')" class="admin-only px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
           <i class="fa-solid fa-book-open mr-1"></i> Jadwal Pelajaran
         </button>
-        <button id="tab-ujian" type="button" onclick="requestProtectedTab('ujian')" class="admin-only px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+        <button id="tab-ujian" type="button" onclick="requestProtectedTab('ujian')" class="admin-only px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
           <i class="fa-solid fa-file-pen mr-1"></i> Jadwal Ujian
         </button>
-        <button id="tab-tugas" type="button" onclick="requestProtectedTab('tugas')" class="admin-only px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+        <button id="tab-tugas" type="button" onclick="requestProtectedTab('tugas')" class="admin-only px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
           <i class="fa-solid fa-list-check mr-1"></i> Tugas Sekolah
         </button>
-        <button id="tab-notulensi" type="button" onclick="requestProtectedTab('notulensi')" class="admin-only px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+        <button id="tab-notulensi" type="button" onclick="requestProtectedTab('notulensi')" class="admin-only px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
           <i class="fa-solid fa-file-lines mr-1"></i> Notulensi & Catatan
         </button>
-        <button id="tab-tte" type="button" onclick="requestProtectedTab('tte')" class="admin-only px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+        <button id="tab-tte" type="button" onclick="requestProtectedTab('tte')" class="admin-only px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
           <i class="fa-solid fa-qrcode mr-1"></i> TTE & PDF
         </button>
-        <button id="tab-notifikasi" type="button" onclick="requestProtectedTab('notifikasi')" class="admin-only px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+        <button id="tab-notifikasi" type="button" onclick="requestProtectedTab('notifikasi')" class="admin-only px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
           <i class="fa-brands fa-whatsapp mr-1"></i> Notifikasi WA
         </button>
       </nav>
@@ -210,11 +210,11 @@
 
           <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
             <div class="flex items-center justify-between">
-              <button type="button" onclick="changeMonth(-1)" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-xs">
+              <button type="button" onclick="changeMonth(-1)" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-xs cursor-pointer">
                 <i class="fa-solid fa-chevron-left"></i>
               </button>
               <h3 id="cal-month-year" class="font-extrabold text-sm"></h3>
-              <button type="button" onclick="changeMonth(1)" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-xs">
+              <button type="button" onclick="changeMonth(1)" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-xs cursor-pointer">
                 <i class="fa-solid fa-chevron-right"></i>
               </button>
             </div>
@@ -307,8 +307,8 @@
               <input id="agenda-tamu" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
             </div>
             <div class="flex items-end gap-2">
-              <button type="submit" class="px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold">Simpan</button>
-              <button type="button" onclick="resetForm('form-agenda','agenda-id')" class="px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 font-bold">Reset</button>
+              <button type="submit" class="px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold cursor-pointer">Simpan</button>
+              <button type="button" onclick="resetForm('form-agenda','agenda-id')" class="px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 font-bold cursor-pointer">Reset</button>
             </div>
           </form>
         </div>
@@ -350,8 +350,8 @@
               <input id="pelajaran-guru" type="text" required class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
             </div>
             <div class="flex items-end gap-2">
-              <button type="submit" class="px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold">Simpan</button>
-              <button type="button" onclick="resetForm('form-pelajaran','pelajaran-id')" class="px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 font-bold">Reset</button>
+              <button type="submit" class="px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold cursor-pointer">Simpan</button>
+              <button type="button" onclick="resetForm('form-pelajaran','pelajaran-id')" class="px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 font-bold cursor-pointer">Reset</button>
             </div>
           </form>
         </div>
@@ -396,8 +396,8 @@
               </select>
             </div>
             <div class="flex items-end gap-2">
-              <button type="submit" class="px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold">Simpan</button>
-              <button type="button" onclick="resetForm('form-ujian','ujian-id')" class="px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 font-bold">Reset</button>
+              <button type="submit" class="px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold cursor-pointer">Simpan</button>
+              <button type="button" onclick="resetForm('form-ujian','ujian-id')" class="px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 font-bold cursor-pointer">Reset</button>
             </div>
           </form>
         </div>
@@ -477,8 +477,8 @@
             <div id="tugas-lampiran-preview" class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40"></div>
 
             <div class="flex items-center gap-2">
-              <button type="submit" class="px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold">Simpan Tugas</button>
-              <button type="button" onclick="resetForm('form-tugas','tugas-id')" class="px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 font-bold">Reset</button>
+              <button type="submit" class="px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold cursor-pointer">Simpan Tugas</button>
+              <button type="button" onclick="resetForm('form-tugas','tugas-id')" class="px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 font-bold cursor-pointer">Reset</button>
             </div>
           </form>
         </div>
@@ -513,10 +513,10 @@
               <textarea id="notulen-isi" rows="7" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800"></textarea>
             </div>
             <div class="flex flex-wrap gap-2">
-              <button type="button" onclick="saveNoteOnly()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold">
+              <button type="button" onclick="saveNoteOnly()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold cursor-pointer">
                 <i class="fa-solid fa-floppy-disk mr-1"></i> Simpan Catatan
               </button>
-              <button type="button" onclick="goToTTEWithCurrentNote()" class="px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold">
+              <button type="button" onclick="goToTTEWithCurrentNote()" class="px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold cursor-pointer">
                 <i class="fa-solid fa-signature mr-1"></i> Lanjut ke TTE & PDF
               </button>
             </div>
@@ -541,7 +541,7 @@
             <div id="admin-token-display" class="text-2xl font-extrabold font-mono tracking-widest py-2 px-3 rounded-xl bg-slate-100 dark:bg-slate-800">------</div>
             <div class="text-xs text-slate-500">Pembaruan otomatis dalam <span id="token-countdown" class="font-bold font-mono">60</span> detik</div>
             <div id="qrcode-container" class="flex justify-center py-2"></div>
-            <button type="button" onclick="fillActiveTokenToInput()" class="w-full py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold">
+            <button type="button" onclick="fillActiveTokenToInput()" class="w-full py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold cursor-pointer">
               Gunakan Token Ini
             </button>
           </div>
@@ -553,7 +553,7 @@
             <div class="flex flex-col sm:flex-row gap-2">
               <input id="page-tte-token-input" type="text" placeholder="Masukkan atau gunakan Token TTE"
                      class="flex-1 px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-mono uppercase">
-              <button type="button" onclick="verifyTokenOnTTEPage()" class="px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold shrink-0">
+              <button type="button" onclick="verifyTokenOnTTEPage()" class="px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold shrink-0 cursor-pointer">
                 Verifikasi Token
               </button>
             </div>
@@ -589,7 +589,7 @@
                 <textarea id="tte-doc-isi" rows="6" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800"></textarea>
               </div>
 
-              <button type="button" onclick="downloadPDFWithVerifiedTTE()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm flex items-center justify-center gap-2">
+              <button type="button" onclick="downloadPDFWithVerifiedTTE()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm flex items-center justify-center gap-2 cursor-pointer">
                 <i class="fa-solid fa-file-pdf"></i> UNDUH PDF NOTULENSI TERVERIFIKASI TTE
               </button>
             </div>
@@ -621,10 +621,10 @@
               <input id="test-notif-nama" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
             </div>
             <div class="flex flex-wrap gap-2">
-              <button id="btn-tes-notifikasi" type="button" onclick="runTestNotification()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold">
+              <button id="btn-tes-notifikasi" type="button" onclick="runTestNotification()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold cursor-pointer">
                 <i class="fa-brands fa-whatsapp mr-1"></i> Kirim WA Uji Coba
               </button>
-              <button type="button" onclick="runManualReminderCheck()" class="px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold">
+              <button type="button" onclick="runManualReminderCheck()" class="px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold cursor-pointer">
                 Cek & Kirim Jatuh Tempo Sekarang
               </button>
             </div>
@@ -657,8 +657,8 @@
              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-center text-lg font-mono tracking-widest">
       <div id="pin-error" class="hidden text-xs text-rose-600 font-bold text-center">PIN salah!</div>
       <div class="flex gap-2">
-        <button type="button" onclick="closeModal('modal-pin')" class="flex-1 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold">Batal</button>
-        <button type="button" onclick="confirmPin()" class="flex-1 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold">Konfirmasi</button>
+        <button type="button" onclick="closeModal('modal-pin')" class="flex-1 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold cursor-pointer">Batal</button>
+        <button type="button" onclick="confirmPin()" class="flex-1 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold cursor-pointer">Konfirmasi</button>
       </div>
     </div>
   </div>
@@ -668,7 +668,7 @@
     <div class="w-full max-w-sm bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 space-y-5 text-xs">
       <div class="flex items-center justify-between">
         <h3 class="font-extrabold text-base">Pengaturan Tampilan</h3>
-        <button type="button" onclick="closeModal('modal-setting')" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
+        <button type="button" onclick="closeModal('modal-setting')" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
@@ -676,17 +676,17 @@
       <div class="space-y-2">
         <div class="font-bold">Tema Warna</div>
         <div class="grid grid-cols-2 gap-2">
-          <button type="button" onclick="setTheme('light')" class="py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-bold">Terang</button>
-          <button type="button" onclick="setTheme('dark')" class="py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-bold">Gelap</button>
+          <button type="button" onclick="setTheme('light')" class="py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-bold cursor-pointer">Terang</button>
+          <button type="button" onclick="setTheme('dark')" class="py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-bold cursor-pointer">Gelap</button>
         </div>
       </div>
 
       <div class="space-y-2">
         <div class="font-bold">Ukuran Huruf</div>
         <div class="grid grid-cols-3 gap-2">
-          <button type="button" onclick="setFontSize('small')" class="py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-bold">Kecil</button>
-          <button type="button" onclick="setFontSize('medium')" class="py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-bold">Sedang</button>
-          <button type="button" onclick="setFontSize('large')" class="py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-bold">Besar</button>
+          <button type="button" onclick="setFontSize('small')" class="py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-bold cursor-pointer">Kecil</button>
+          <button type="button" onclick="setFontSize('medium')" class="py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-bold cursor-pointer">Sedang</button>
+          <button type="button" onclick="setFontSize('large')" class="py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-bold cursor-pointer">Besar</button>
         </div>
       </div>
     </div>
